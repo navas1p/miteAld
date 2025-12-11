@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DewateringPro - Complete Business Management Solution</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #6c757d;
+            --success: #198754;
+            --info: #0dcaf0;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #212529;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f7fb;
+            color: #333;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            overflow: hidden;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 1.5rem;
+            height: fit-content;
+        }
+        
+        .sidebar .nav-link {
+            color: var(--dark);
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .sidebar .nav-link:hover, .sidebar .nav-link.active {
+            background-color: rgba(44, 90, 160, 0.1);
+            color: var(--primary);
+        }
+        
+        .sidebar .nav-link i {
+            width: 24px;
+            text-align: center;
+            margin-right: 10px;
+        }
+        
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            padding: 0.6rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1e3a8a;
+            border-color: #1e3a8a;
+        }
+        
+        .table th {
+            background-color: rgba(44, 90, 160, 0.1);
+            color: var(--primary);
+            font-weight: 600;
+            border: none;
+        }
+        
+        .table td {
+            border: none;
+            padding: 1rem 0.75rem;
+        }
+        
+        .table tbody tr {
+            border-bottom: 1px solid #eee;
+        }
+        
+        .table tbody tr:last-child {
+            border-bottom: none;
+        }
+        
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+        }
+        
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+        
+        .demo-watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        
+        .mobile-preview {
+            border: 15px solid #333;
+            border-radius: 25px;
+            width: 300px;
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            margin: 0 auto;
+        }
+        
+        .mobile-screen {
+            background: white;
+            height: 100%;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        
+        .mobile-nav {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+        
+        .mobile-nav-item {
+            text-align: center;
+            color: #666;
+            font-size: 0.7rem;
+        }
+        
+        .mobile-nav-item.active {
+            color: var(--primary);
+        }
+        
+        .mobile-nav-item i {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            border: 2px solid #eee;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+        
+        .pricing-header {
+            background: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .pricing-features {
+            padding: 1.5rem;
+        }
+        
+        .pricing-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .pricing-features li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .pricing-features li i {
+            color: var(--success);
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Watermark -->
+    <div class="demo-watermark">
+        <i class="fas fa-eye me-1"></i> DEMO VERSION
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: var(--primary);">
+        <div class="container">
+            <a class="navbar-brand" href="#" aria-label="DewateringPro">
+                <img src="logo.png" alt="DewateringPro logo" style="height: 73px;">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#overview">Overview</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dashboard">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#modules">Modules</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#mobile">Mobile App</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#pricing">Pricing</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="dashboard-header">
+        <div class="container text-center">
+            <h1 class="display-4 fw-bold mb-3">DewateringPro Management System</h1>
+            <p class="lead mb-4">Complete business management solution for dewatering companies</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a class="btn btn-light btn-lg" href="dashboard.html">
+                    <i class="fas fa-play-circle me-2"></i> Watch Demo
+                </a>
+                <button class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-download me-2"></i> Download Brochure
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="container mb-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto text-center">
+                <h2 class="section-title d-inline-block">Complete Business Management Solution</h2>
+                <p class="lead mb-4">DewateringPro is a comprehensive software platform designed specifically for dewatering businesses to streamline operations, improve efficiency, and maximize profitability.</p>
+                
+                <div class="row mt-5">
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5>Increase Profitability</h5>
+                            <p>Track project costs, equipment utilization, and identify profit opportunities</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <h5>Improve Efficiency</h5>
+                            <p>Automate workflows from enquiry to invoicing with real-time tracking</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-4">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h5>Mobile Accessibility</h5>
+                            <p>Access your business data anywhere with our dedicated mobile app</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section id="dashboard" class="container mb-5">
+        <h2 class="section-title text-center mb-4">Interactive Dashboard</h2>
+        
+        <div class="dashboard-card p-4">
+            <div class="row mb-4">
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-primary text-white p-3 text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Active Projects</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-success text-white p-3 text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="stat-number">142</div>
+                        <div class="stat-label">Equipment Units</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-warning text-white p-3 text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-file-invoice-dollar"></i>
+                        </div>
+                        <div class="stat-number">AED 245,680</div>
+                        <div class="stat-label">Monthly Revenue</div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="card bg-info text-white p-3 text-center">
+                        <div class="card-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number">18</div>
+                        <div class="stat-label">Team Members</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-8 mb-4">
+                    <div class="dashboard-card p-3">
+                        <h5 class="mb-3">Project Status Overview</h5>
+                        <div class="chart-container">
+                            <canvas id="projectChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="dashboard-card p-3">
+                        <h5 class="mb-3">Equipment Utilization</h5>
+                        <div class="chart-container">
+                            <canvas id="equipmentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="dashboard-card p-3">
+                        <h5 class="mb-3">Recent Projects</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Project</th>
+                                        <th>Status</th>
+                                        <th>Progress</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>ABC Construction</td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-success" style="width: 75%"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>XYZ Mining</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                        <td>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-warning" style="width: 30%"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Infra Development</td>
+                                        <td><span class="badge bg-info">Mobilization</span></td>
+                                        <td>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-info" style="width: 15%"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>Metro Project</td>
+                                        <td><span class="badge bg-success">Active</span></td>
+                                        <td>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-success" style="width: 60%"></div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="dashboard-card p-3">
+                        <h5 class="mb-3">Upcoming Maintenance</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Equipment</th>
+                                        <th>Due Date</th>
+                                        <th>Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Pump PMP-0012</td>
+                                        <td>15 Oct 2023</td>
+                                        <td><span class="badge bg-warning">Preventive</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Generator GEN-004</td>
+                                        <td>18 Oct 2023</td>
+                                        <td><span class="badge bg-info">Inspection</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Pump PMP-0008</td>
+                                        <td>22 Oct 2023</td>
+                                        <td><span class="badge bg-danger">Repair</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Vehicle TRK-002</td>
+                                        <td>25 Oct 2023</td>
+                                        <td><span class="badge bg-warning">Preventive</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container mb-5">
+        <h2 class="section-title text-center mb-5">Core Features</h2>
+        
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-users text-primary fa-2x me-3"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5>Customer & Quotation Management</h5>
+                                <p>Track enquiries, conduct site visits, create professional quotations, and convert leads to projects efficiently.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-truck-loading text-primary fa-2x me-3"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5>Mobilization & Demobilization</h5>
+                                <p>Manage equipment allocation, manpower assignment, and track mobilization/demobilization processes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-tools text-primary fa-2x me-3"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5>Equipment & Maintenance</h5>
+                                <p>Track equipment utilization, schedule maintenance, and manage spare parts inventory.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-file-invoice-dollar text-primary fa-2x me-3"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5>Billing & Accounting</h5>
+                                <p>Generate invoices, track payments, manage customer ledgers, and analyze project profitability.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-shield-alt text-primary fa-2x me-3"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5>Safety & Compliance</h5>
+                                <p>Conduct safety checklists, report incidents, and ensure regulatory compliance.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="d-flex">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-chart-pie text-primary fa-2x me-3"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <h5>Analytics & Reporting</h5>
+                                <p>Gain insights with comprehensive reports on equipment utilization, project performance, and financial metrics.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section id="modules" class="container mb-5">
+        <h2 class="section-title text-center mb-5">System Modules</h2>
+        
+        <div class="row">
+            <div class="col-lg-10 mx-auto">
+                <!-- Customer Enquiry Form -->
+                <div class="form-section">
+                    <h4 class="mb-4">
+                        <i class="fas fa-users text-primary me-2"></i>
+                        Customer Enquiry & Quotation
+                    </h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Customer Name</label>
+                            <input type="text" class="form-control" value="ABC Construction LLC" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Contact Person</label>
+                            <input type="text" class="form-control" value="Mr. Ahmed Mohammed" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone Number</label>
+                            <input type="text" class="form-control" value="+971 50 123 4567" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" class="form-control" value="ahmed@abcconstruction.com" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Project Location</label>
+                        <textarea class="form-control" rows="2" readonly>Al Quoz Industrial Area, Dubai - Construction Site for New Commercial Building</textarea>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Enquiry Source</label>
+                            <input type="text" class="form-control" value="Referral" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Urgency Level</label>
+                            <input type="text" class="form-control" value="High - Required within 1 week" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Requirements</label>
+                        <textarea class="form-control" rows="3" readonly>Need dewatering solution for basement construction. Area approximately 2000 sqm, current water level 2m below surface. Required to lower water table by 4m.</textarea>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end mt-4">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-file-pdf me-2"></i> Generate Quotation
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Mobilization Form -->
+                <div class="form-section">
+                    <h4 class="mb-4">
+                        <i class="fas fa-truck-loading text-primary me-2"></i>
+                        Project Mobilization
+                    </h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Project</label>
+                            <input type="text" class="form-control" value="PRJ-023 - ABC Construction Basement" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Mobilization Date</label>
+                            <input type="text" class="form-control" value="15 October 2023, 08:00 AM" readonly>
+                        </div>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Equipment Allocation</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Equipment Type</th>
+                                    <th>Quantity</th>
+                                    <th>Serial Numbers</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Submersible Pump 4"</td>
+                                    <td>3</td>
+                                    <td>PMP-0123, PMP-0124, PMP-0128</td>
+                                </tr>
+                                <tr>
+                                    <td>Submersible Pump 6"</td>
+                                    <td>2</td>
+                                    <td>PMP-0087, PMP-0091</td>
+                                </tr>
+                                <tr>
+                                    <td>Hoses (4")</td>
+                                    <td>200m</td>
+                                    <td>HOS-0456 to HOS-0460</td>
+                                </tr>
+                                <tr>
+                                    <td>Generator 50KVA</td>
+                                    <td>1</td>
+                                    <td>GEN-0034</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="row mt-3">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Assigned Technicians</label>
+                            <input type="text" class="form-control" value="Ahmed Mohammed, Raj Kumar" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Assigned Helpers</label>
+                            <input type="text" class="form-control" value="Mohammed Ali, Suresh Patel" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end mt-4">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-check-circle me-2"></i> Complete Mobilization
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Maintenance Form -->
+                <div class="form-section">
+                    <h4 class="mb-4">
+                        <i class="fas fa-tools text-primary me-2"></i>
+                        Equipment Maintenance
+                    </h4>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Equipment</label>
+                            <input type="text" class="form-control" value="PMP-0087 - Submersible Pump 6"" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Maintenance Type</label>
+                            <input type="text" class="form-control" value="Preventive Maintenance" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Reported Date</label>
+                            <input type="text" class="form-control" value="10 October 2023, 10:30 AM" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Scheduled Date</label>
+                            <input type="text" class="form-control" value="15 October 2023, 09:00 AM" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Problem Description</label>
+                        <textarea class="form-control" rows="3" readonly>Routine preventive maintenance as per schedule. Last maintenance performed 3 months ago. Need to check impeller, seals, and electrical connections.</textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Assigned Technician</label>
+                        <input type="text" class="form-control" value="Ali Hassan - Senior Technician" readonly>
+                    </div>
+                    
+                    <h6 class="mt-4 mb-3">Parts Required</h6>
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Part Name</th>
+                                    <th>Part Number</th>
+                                    <th>Quantity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Mechanical Seal</td>
+                                    <td>MS-4567</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>Impeller</td>
+                                    <td>IMP-2341</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>O-Ring Set</td>
+                                    <td>OR-7890</td>
+                                    <td>1</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="d-flex justify-content-end mt-4">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-wrench me-2"></i> Update Maintenance Status
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile App Section -->
+    <section id="mobile" class="container mb-5">
+        <h2 class="section-title text-center mb-5">Mobile Application</h2>
+        
+        <div class="row align-items-center">
+            <div class="col-md-6 mb-4">
+                <h3 class="mb-4">Field Operations at Your Fingertips</h3>
+                <p class="mb-4">Our dedicated mobile app empowers your field teams with real-time access to critical business information, even when offline.</p>
+                
+                <div class="mb-4">
+                    <h5><i class="fas fa-check-circle text-success me-2"></i> Site Inspection & Documentation</h5>
+                    <p class="ms-4">Capture photos, record measurements, and document site conditions with GPS tagging.</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h5><i class="fas fa-check-circle text-success me-2"></i> Equipment Tracking</h5>
+                    <p class="ms-4">Scan QR codes to track equipment movement and update status in real-time.</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h5><i class="fas fa-check-circle text-success me-2"></i> Timesheet Management</h5>
+                    <p class="ms-4">Employees can log hours, tasks, and locations directly from the field.</p>
+                </div>
+                
+                <div class="mb-4">
+                    <h5><i class="fas fa-check-circle text-success me-2"></i> Safety Checklists</h5>
+                    <p class="ms-4">Complete digital safety checklists and report incidents with photo evidence.</p>
+                </div>
+                
+                <div class="d-flex gap-3 mt-4">
+                    <button class="btn btn-outline-primary">
+                        <i class="fab fa-apple me-2"></i> App Store
+                    </button>
+                    <button class="btn btn-outline-primary">
+                        <i class="fab fa-google-play me-2"></i> Google Play
+                    </button>
+                </div>
+            </div>
+            
+            <div class="col-md-6 mb-4">
+                <div class="mobile-preview">
+                    <div class="mobile-screen">
+                        <div class="p-3">
+                            <div class="text-center mb-4">
+                                <h5 class="mb-1">DewateringPro</h5>
+                                <small class="text-muted">Field Operations</small>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Site Inspection</h6>
+                                                <small class="text-muted">Complete pending inspections</small>
+                                            </div>
+                                            <span class="badge bg-primary">2</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Timesheet</h6>
+                                                <small class="text-muted">Log today's hours</small>
+                                            </div>
+                                            <i class="fas fa-clock text-warning"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card bg-light mb-3">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Equipment Check</h6>
+                                                <small class="text-muted">Update equipment status</small>
+                                            </div>
+                                            <i class="fas fa-tools text-info"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <div>
+                                                <h6 class="mb-1">Safety Checklist</h6>
+                                                <small class="text-muted">Daily safety inspection</small>
+                                            </div>
+                                            <i class="fas fa-shield-alt text-success"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-center mt-4">
+                                <button class="btn btn-primary btn-sm">
+                                    <i class="fas fa-camera me-1"></i> Photo Documentation
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mobile-nav">
+                        <div class="mobile-nav-item active">
+                            <i class="fas fa-home"></i>
+                            <div>Home</div>
+                        </div>
+                        <div class="mobile-nav-item">
+                            <i class="fas fa-tasks"></i>
+                            <div>Tasks</div>
+                        </div>
+                        <div class="mobile-nav-item">
+                            <i class="fas fa-camera"></i>
+                            <div>Photos</div>
+                        </div>
+                        <div class="mobile-nav-item">
+                            <i class="fas fa-user"></i>
+                            <div>Profile</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    Pricing Section
+    <!-- <section id="pricing" class="container mb-5">
+        <h2 class="section-title text-center mb-5">Pricing Plans</h2>
+        
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h4>Starter</h4>
+                        <div class="pricing-price">AED 999<span class="fs-6">/month</span></div>
+                        <small>For small dewatering operations</small>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Up to 5 users</li>
+                            <li><i class="fas fa-check"></i> Basic project management</li>
+                            <li><i class="fas fa-check"></i> Equipment tracking</li>
+                            <li><i class="fas fa-check"></i> Quotation generation</li>
+                            <li><i class="fas fa-times text-muted"></i> Mobile app access</li>
+                            <li><i class="fas fa-times text-muted"></i> Advanced analytics</li>
+                            <li><i class="fas fa-times text-muted"></i> API integration</li>
+                        </ul>
+                        <button class="btn btn-outline-primary w-100 mt-3">Select Plan</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="pricing-card">
+                    <div class="pricing-header bg-warning">
+                        <h4>Professional</h4>
+                        <div class="pricing-price">AED 1,999<span class="fs-6">/month</span></div>
+                        <small>For growing businesses</small>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Up to 15 users</li>
+                            <li><i class="fas fa-check"></i> Full project management</li>
+                            <li><i class="fas fa-check"></i> Equipment & maintenance</li>
+                            <li><i class="fas fa-check"></i> Invoicing & accounting</li>
+                            <li><i class="fas fa-check"></i> Mobile app access</li>
+                            <li><i class="fas fa-check"></i> Basic analytics</li>
+                            <li><i class="fas fa-times text-muted"></i> API integration</li>
+                        </ul>
+                        <button class="btn btn-warning w-100 mt-3">Select Plan</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4 mb-4">
+                <div class="pricing-card">
+                    <div class="pricing-header bg-success">
+                        <h4>Enterprise</h4>
+                        <div class="pricing-price">AED 3,999<span class="fs-6">/month</span></div>
+                        <small>For large operations</small>
+                    </div>
+                    <div class="pricing-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Unlimited users</li>
+                            <li><i class="fas fa-check"></i> All modules included</li>
+                            <li><i class="fas fa-check"></i> Advanced equipment tracking</li>
+                            <li><i class="fas fa-check"></i> Comprehensive accounting</li>
+                            <li><i class="fas fa-check"></i> Mobile app with offline mode</li>
+                            <li><i class="fas fa-check"></i> Advanced analytics & reports</li>
+                            <li><i class="fas fa-check"></i> Full API integration</li>
+                        </ul>
+                        <button class="btn btn-success w-100 mt-3">Select Plan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <p class="text-muted">All plans include onboarding, basic training, and email support. Professional and Enterprise plans include phone support and dedicated account manager.</p>
+            <button class="btn btn-primary btn-lg">
+                <i class="fas fa-calendar-check me-2"></i> Schedule a Demo
+            </button>
+        </div>
+    </section> -->
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5>
+                        <img src="logo.png" alt="DewateringPro logo" style="height: 59px;">
+                    </h5>
+                    <p>Complete business management solution for dewatering companies. Streamline operations, improve efficiency, and maximize profitability.</p>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#overview" class="text-light text-decoration-none">Overview</a></li>
+                        <li><a href="#features" class="text-light text-decoration-none">Features</a></li>
+                        <li><a href="#dashboard" class="text-light text-decoration-none">Dashboard</a></li>
+                        <li><a href="#modules" class="text-light text-decoration-none">Modules</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Contact Us</h5>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-map-marker-alt me-2"></i> Dubai, UAE</li>
+                        <li><i class="fas fa-phone me-2"></i> +971 4 123 4567</li>
+                        <li><i class="fas fa-envelope me-2"></i> info@dewateringpro.com</li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Request Information</h5>
+                    <div class="d-flex gap-2">
+                        <input type="email" class="form-control" placeholder="Your email">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="mt-3">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-linkedin fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p>&copy; 2023 DewateringPro. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Initialize charts
+        document.addEventListener('DOMContentLoaded', function() {
+            // Project Status Chart
+            const projectCtx = document.getElementById('projectChart').getContext('2d');
+            const projectChart = new Chart(projectCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'],
+                    datasets: [{
+                        label: 'Active Projects',
+                        data: [12, 15, 18, 16, 20, 22, 25, 23, 24, 24],
+                        backgroundColor: 'rgba(44, 90, 160, 0.7)',
+                        borderColor: 'rgba(44, 90, 160, 1)',
+                        borderWidth: 1
+                    }, {
+                        label: 'Completed Projects',
+                        data: [8, 10, 12, 14, 15, 18, 20, 22, 25, 28],
+                        backgroundColor: 'rgba(25, 135, 84, 0.7)',
+                        borderColor: 'rgba(25, 135, 84, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // Equipment Utilization Chart
+            const equipmentCtx = document.getElementById('equipmentChart').getContext('2d');
+            const equipmentChart = new Chart(equipmentCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['In Use', 'Available', 'Maintenance', 'Out of Service'],
+                    datasets: [{
+                        data: [65, 20, 10, 5],
+                        backgroundColor: [
+                            'rgba(44, 90, 160, 0.7)',
+                            'rgba(25, 135, 84, 0.7)',
+                            'rgba(255, 193, 7, 0.7)',
+                            'rgba(220, 53, 69, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
